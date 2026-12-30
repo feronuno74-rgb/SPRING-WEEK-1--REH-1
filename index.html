@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1: Arrival Operations, Meet-and-Greet &amp; Coach Commentary (ESP Tour Guiding)</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --primary: #0f4c5c;
+    --primary-light: #e6f0f3;
+    --accent: #b45309;
+    --accent-light: #fef3c7;
+    --border: #cbd5e1;
+    --success: #166534;
+    --success-bg: #dcfce7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #0f4c5c 0%, #1e293b 100%);
+    color: #fff;
+    padding: 2.2rem 1.5rem;
+    border-bottom: 4px solid var(--accent);
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  header h1 {
+    margin: 0 0 0.4rem 0;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+  }
+  .meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+  .badge {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+  }
+  nav.toc {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  nav.toc .container {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+  nav.toc a {
+    text-decoration: none;
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.35rem 0.7rem;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  nav.toc a:hover { background: var(--primary-light); }
+  main { padding: 1.5rem 0 3.5rem 0; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  h2 {
+    margin-top: 0;
+    color: var(--primary);
+    font-size: 1.3rem;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 0.45rem;
+  }
+  h3 {
+    color: #1e293b;
+    font-size: 1.05rem;
+    margin-top: 1.4rem;
+    margin-bottom: 0.6rem;
+  }
+  .callout {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 0.9rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 0.8rem 0;
+    font-size: 0.94rem;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+  .card-novice {
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    border-radius: 8px;
+    padding: 0.9rem;
+  }
+  .card-pro {
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
+    border-radius: 8px;
+    padding: 0.9rem;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    background: var(--surface-alt);
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .toolbar input {
+    flex: 1 1 220px;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.9rem;
+  }
+  button, .btn-link {
+    cursor: pointer;
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: #fff;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  button.secondary {
+    background: #fff;
+    color: var(--primary);
+  }
+  button.audio-btn {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+    padding: 0.22rem 0.5rem;
+    font-size: 0.76rem;
+  }
+  button.audio-btn:hover { background: #fde68a; }
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.6rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #1e293b;
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: var(--surface-alt); }
+  .ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--muted); }
+  details {
+    margin-top: 0.4rem;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 0.35rem 0.6rem;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primary);
+    font-size: 0.84rem;
+  }
+  details[open] { background: #f0fdf4; border-color: #86efac; }
+  .script-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 0.75rem 0;
+  }
+  .drill {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: #fff;
+  }
+  .drill-title { font-weight: 700; color: var(--primary); margin-bottom: 0.4rem; }
+  .crisis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.9rem;
+  }
+  .crisis-card {
+    border: 1px solid #fcd34d;
+    background: #fffbeb;
+    border-radius: 8px;
+    padding: 0.9rem;
+  }
+  .speech-status {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-left: auto;
+  }
+  @media print {
+    nav.toc, .toolbar, button, details:not([open]) { display: none; }
+    body { background: #fff; }
+    section { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>UNIT 1: Arrival Operations, Meet-and-Greet &amp; Coach Commentary</h1>
+    <div>English for Professional Tour Guiding (ESP &ndash; CEFR B1+/B2+) &bull; Haftalık 3 Ders Saati (150 dk.)</div>
+    <div class="meta-badges">
+      <span class="badge">36 Mesleki Terim &amp; Eşdizim</span>
+      <span class="badge">Sesli Okuma (Web Speech API)</span>
+      <span class="badge">Açılır/Kapanır Çeviri &amp; Cevap Anahtarı</span>
+      <span class="badge">8 Yoğun Alıştırma + Saha Lab</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="container">
+    <a href="#sec1">1. Lead-in</a>
+    <a href="#sec2">2. Lexicon (36)</a>
+    <a href="#sec3">3. Field Scripts</a>
+    <a href="#sec4">4. Discourse</a>
+    <a href="#sec5">5. Grammar</a>
+    <a href="#sec6">6. Workbook (8)</a>
+    <a href="#sec7">7. Field Lab</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <section id="sec1">
+    <h2>SECTION 1: Operational Lead-in &ndash; The First Fifteen Minutes</h2>
+    <p>Tur operasyonlarında <strong>&ldquo;Altın On Beş Dakika&rdquo;</strong> yaklaşımı turun atmosferini belirler. Uzun bir uçuş ve pasaport kuyruğundan çıkan misafir, karşılama tabelasını (<em>paging board</em>) gördüğü andan otobüse yerleşene kadar güven, düzen ve sıcakkanlı otorite arar.</p>
+    <div class="compare-grid">
+      <div class="card-novice">
+        <strong>Novice Guide</strong>
+        <p>&ldquo;Hello everybody, welcome! Give your suitcases to the driver and go inside the bus quickly because police don&rsquo;t let us wait here. Count yourselves please.&rdquo;</p>
+      </div>
+      <div class="card-pro">
+        <strong>Professional ESP Guide</strong>
+        <p>&ldquo;A very warm welcome to T&uuml;rkiye, everyone! While our driver stows your checked luggage in the undercarriage compartment, please keep your valuables and carry-on bags with you and step aboard at your own pace.&rdquo;</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec2">
+    <h2>SECTION 2: High-Density Categorized ESP Lexicon (36 Terim)</h2>
+    <div class="callout">
+      <strong>Sesli Okuma:</strong> <code>🔊 Kelime</code> veya <code>🔊 Cümle</code> butonlarına tıklayarak tarayıcınızın İngilizce ses motoruyla dinleyebilirsiniz. Hızı değiştirmek için aşağıdaki kontrolü kullanın.
+    </div>
+    <div class="toolbar">
+      <input type="text" id="lexSearch" placeholder="Kelime, Türkçe karşılık veya kategori ara..." oninput="filterLexicon()">
+      <label style="font-size:0.85rem;">Hız:
+        <select id="speechRate">
+          <option value="0.75">0.75x (Yavaş)</option>
+          <option value="0.95" selected>0.95x (Doğal)</option>
+          <option value="1.15">1.15x (Hızlı)</option>
+        </select>
+      </label>
+      <button type="button" class="secondary" onclick="toggleAllDetails('sec2', true)">Tüm Çevirileri Aç</button>
+      <button type="button" class="secondary" onclick="toggleAllDetails('sec2', false)">Tüm Çevirileri Kapat</button>
+      <span class="speech-status" id="speechStatus">Hazır</span>
+    </div>
+    <div id="lexiconContainer"></div>
+  </section>
+
+  <section id="sec3">
+    <h2>SECTION 3: Authentic Dual Field Scripts</h2>
+    <h3>Script A: Curbside Terminal Meet-and-Greet</h3>
+    <div class="script-box">
+      <p id="scriptA">&ldquo;Good afternoon, Mr. and Mrs. Henderson? Wonderful to finally meet you in person! My name is Deniz, your licensed tour guide for the Aegean Odyssey circuit. How was your flight in from Manchester? ... Smooth landing, glad to hear it! If I may just tick your names off my passenger manifest&mdash;thank you. We are only waiting on one more couple who are wrapping up currency exchange inside. Right across this pedestrian lane in Bay 9 is our white Mercedes touring coach. If you wheel your large suitcases over to our driver, Captain Kemal, he will stow them safely in the undercarriage luggage bay, while you keep your passports, medications, and carry-on bags with you inside the cabin.&rdquo;</p>
+      <button type="button" class="audio-btn" onclick="speakText(document.getElementById('scriptA').innerText)">🔊 Script A Dinle</button>
+      <details>
+        <summary>🇹🇷 Script A Türkçe Çevirisi</summary>
+        <p>&ldquo;Tünaydın Bay ve Bayan Henderson? Sonunda yüz yüze tanışmak ne güzel! Ben Deniz, Ege Destanı turunuz boyunca görev yapacak lisanslı turist rehberinizim. Manchester&rsquo;dan uçuşunuz nasıl geçti? ... Rahat bir iniş olmuş, duyduğuma sevindim! İzninizle isimlerinizi yolcu listemden işaretleyeyim&mdash;teşekkür ederim. Şu an yalnızca içeride döviz bozdurma işlemini tamamlayan bir çiftimizi bekliyoruz. Şu yaya yolunun hemen karşısındaki 9 numaralı peronda beyaz Mercedes tur otobüsümüz bekliyor. Büyük valizlerinizi kaptanımız Kemal Kaptan&rsquo;a teslim ederseniz kendisi onları alt bagaj bölmesine güvenle yerleştirecektir; pasaportlarınızı, ilaçlarınızı ve kabin boy el çantalarınızı ise lütfen yanınızda otobüs içine alın.&rdquo;</p>
+      </details>
+    </div>
+
+    <h3>Script B: Full On-Board Welcome &amp; Safety Commentary</h3>
+    <div class="script-box">
+      <p id="scriptB">&ldquo;Testing one, two&mdash;good afternoon ladies and gentlemen! Can everyone in the back row hear me clearly? Thumbs up at the back, fantastic! On behalf of Aegean Heritage Travel, allow me to extend a warm Turkish Hoş geldiniz&mdash;welcome to Southwest T&uuml;rkiye! Over the next seven days, two people will be looking after your comfort and safety: behind the wheel is our veteran driver, Captain Kemal, who brings over twenty years of driving experience across Anatolia. Before I share our route, let&rsquo;s cover three quick housekeeping and safety points: First, seatbelts: please keep your seatbelt buckled up whenever the coach is moving, and keep the center aisle clear of camera bags. Second, cabin comfort: above your head you&rsquo;ll find a reading light and an individual air vent. Third, timing: let&rsquo;s synchronize our watches&mdash;local time is now 2:45 PM. Around 4:00 PM we&rsquo;ll pull into a shady roadside stop for a twenty-minute comfort stop.&rdquo;</p>
+      <button type="button" class="audio-btn" onclick="speakText(document.getElementById('scriptB').innerText)">🔊 Script B Dinle</button>
+      <details>
+        <summary>🇹🇷 Script B Türkçe Çevirisi</summary>
+        <p>&ldquo;Ses kontrol bir, iki&mdash;tünaydın hanımefendiler ve beyefendiler! En arka sıradaki herkes beni net duyabiliyor mu? Aegean Heritage Travel adına hepinize içten bir Hoş geldiniz demek istiyorum. Önümüzdeki yedi gün boyunca konforunuz ve güvenliğinizden iki kişi sorumlu olacak: direksiyon başında Kemal Kaptan var. Rotamızı paylaşmadan önce üç kısa güvenlik notu: Emniyet kemerleri bağlı olmalı ve orta koridor boş kalmalı; baş üstünde okuma lambası ve kişisel klima başlığı var; saatlerimizi eşitleyelim, saat 14.45 ve 16.00 civarında yirmi dakikalık ihtiyaç molası vereceğiz.&rdquo;</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="sec4">
+    <h2>SECTION 4: Functional Guiding Discourse (6 İşlevsel Kategori)</h2>
+    <div id="discourseContainer"></div>
+  </section>
+
+  <section id="sec5">
+    <h2>SECTION 5: ESP Grammar in Context</h2>
+    <h3>5.1. Future Forms for Tour Briefings</h3>
+    <ul>
+      <li><strong>Present Simple (Sabit saatler):</strong> &ldquo;Buffet breakfast <strong>opens</strong> at 6:30 AM, and our ferry <strong>departs</strong> at 9:00 sharp.&rdquo;</li>
+      <li><strong>Future Continuous (Planlı süreç):</strong> &ldquo;In half an hour, we <strong>will be crossing</strong> the Sakar Pass.&rdquo;</li>
+      <li><strong>Be + to-infinitive (Resmi talimat):</strong> &ldquo;Luggage <strong>is to be placed</strong> outside room doors by 7:15 AM.&rdquo;</li>
+    </ul>
+    <h3>5.2. Softening Imperatives</h3>
+    <ul>
+      <li><strong>Kindly / Passive:</strong> &ldquo;Hot beverages with open lids <strong>are not permitted</strong> on board.&rdquo;</li>
+      <li><strong>Would you mind + V-ing:</strong> &ldquo;<strong>Would you mind</strong> sliding one row forward so this couple can sit together?&rdquo;</li>
+    </ul>
+  </section>
+
+  <section id="sec6">
+    <h2>SECTION 6: Intensive Workbook (8 Yoğun Alıştırma)</h2>
+    <div class="toolbar">
+      <button type="button" class="secondary" onclick="toggleAllDetails('sec6', true)">Tüm Cevapları Aç</button>
+      <button type="button" class="secondary" onclick="toggleAllDetails('sec6', false)">Tüm Cevapları Kapat</button>
+    </div>
+    <div id="workbookContainer"></div>
+  </section>
+
+  <section id="sec7">
+    <h2>SECTION 7: Hour 3 &ndash; Live Microphone &amp; Arrival Crisis Lab</h2>
+    <div class="callout">
+      <strong>3-Minute Coach Microphone Challenge:</strong> İzmir Adnan Menderes Airport &rarr; Kuşadası Hotel (75 dk. transfer, Sel&ccedil;uk yakınında 15 dk. comfort stop, ertesi sabah 08.00 Efes çıkışı). En az 10 ESP terimi, saat eşitleme, 1 diplomatik kural ve 1 <em>&ldquo;Coming up in ten seconds...&rdquo;</em> yönlendirmesi kullanın.
+    </div>
+    <div class="crisis-grid">
+      <div class="crisis-card">
+        <strong>Crisis Card A &ndash; Missing Suitcase</strong>
+        <p>26 yolcu otobüste bekliyor; bir misafirin valizi banttan çıkmadı ve ilaçları içeride. <em>Hedef:</em> PIR raporu, nöbetçi eczane çözümü, grubu sakinleştirme.</p>
+      </div>
+      <div class="crisis-card">
+        <strong>Crisis Card B &ndash; Front-Row Seat Hijacker</strong>
+        <p>Bir misafir araç tuttuğunu söyleyerek hafta boyu en ön sağ koltuğu istiyor. <em>Hedef:</em> Empati + <em>seat rotation policy</em> dengesi.</p>
+      </div>
+      <div class="crisis-card">
+        <strong>Crisis Card C &ndash; Missing Guest at Rest Stop</strong>
+        <p>Mola bitti; <em>headcount</em> 28 yerine 27 çıktı. <em>Hedef:</em> Panik yaratmadan bilgilendirme ve tesis içi koordinasyon.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const LEXICON = [
+  { cat: "2.1. Airport Terminal, Customs & Arrival Logistics", items: [
+    ["arrivals hall / concourse", "n. phr.", "/əˈraɪ.vəlz hɔːl/", "Gelen yolcu salonu", "Once everyone clears customs, we will regroup right outside Exit Gate 2 of the arrivals hall.", "Herkes gümrükten geçtikten sonra gelen yolcu salonunun 2 numaralı çıkış kapısının hemen dışında yeniden toplanacağız."],
+    ["baggage carousel / belt", "n. phr.", "/ˈbæɡ.ɪdʒ ˌkær.əˈsel/", "Bagaj bandı", "Two guests are still inside reporting a delayed suitcase that didn't come off the baggage carousel.", "İki misafirimiz, bagaj bandından çıkmayan gecikmeli bir valiz için içeride hâlâ tutanak tutturuyor."],
+    ["Lost and Found / Baggage Tracing", "n. phr.", "/lɒst ænd faʊnd/", "Kayıp Eşya / Bagaj Takip", "Please hold on to your Property Irregularity Report from Baggage Tracing so I can follow up tonight.", "Bu akşam havayoluyla takibini yapabilmem için Bagaj Takip Ofisi'nden aldığınız raporu lütfen saklayın."],
+    ["paging board / welcome sign", "n. phr.", "/ˈpeɪ.dʒɪŋ bɔːd/", "Karşılama tabelası", "Look for my blue agency paging board right past the sliding glass doors.", "Kayar cam kapıları geçer geçmez elimdeki mavi acente karşılama tabelasına bakın."],
+    ["passenger manifest / rooming list", "n. phr.", "/ˈpæs.ən.dʒər ˈmæn.ɪ.fest/", "Yolcu / oda listesi", "Could I briefly double-check the spelling of your surname against my passenger manifest?", "Soyadınızın yazılışını yolcu listemle kısaca karşılaştırıp teyit edebilir miyim?"],
+    ["headcount / roll call", "n.", "/ˈhed.kaʊnt/", "Kişi sayımı / yoklama", "Remain in your seats for just thirty seconds while I do a quick headcount before departure.", "Hareket etmeden önce hızlı bir kişi sayımı yaparken lütfen otuz saniye koltuklarınızda kalın."],
+    ["tour voucher / confirmation slip", "n. phr.", "/tʊər ˈvaʊ.tʃər/", "Tur hizmet belgesi", "There's no need to print your tour voucher; showing the digital copy on your phone works fine.", "Tur hizmet belgenizin çıktısını almanıza gerek yok; telefonunuzdaki dijital kopya yeterli."],
+    ["designated pickup zone", "n. phr.", "/ˈdez.ɪɡ.neɪ.tɪd/", "Belirlenmiş alma noktası", "Airport rules typically allow coaches only a brief stop in the designated pickup zone.", "Havalimanı kuralları otobüslere belirlenmiş yolcu alma noktasında genellikle kısa bir duraklama izni verir."]
+  ]},
+  { cat: "2.2. Coach Anatomy, Boarding & On-Board Comfort", items: [
+    ["motorcoach / touring coach", "n.", "/ˈməʊ.tə.kəʊtʃ/", "Tur otobüsü", "Our air-conditioned touring coach is parked in Bay 14, just across the pedestrian crosswalk.", "Klimalı tur otobüsümüz yaya geçidinin hemen karşısındaki 14 numaralı peronda park halinde."],
+    ["undercarriage luggage bay", "n. phr.", "/ˈʌn.dəˌkær.ɪdʒ/", "Alt bagaj bölmesi", "Large hard-shell suitcases go straight into the undercarriage luggage bay, sorted by hotel.", "Büyük sert kabuklu valizler, otellere göre ayrılarak doğrudan otobüsün alt bagaj bölmesine yerleştirilir."],
+    ["overhead rack / parcel shelf", "n. phr.", "/ˌəʊ.vəˈhed ræk/", "Baş üstü rafı", "Heavy backpacks and glass bottles shouldn't be placed on the overhead rack.", "Ağır sırt çantaları ve cam şişeler baş üstü rafına konulmamalıdır."],
+    ["aisle", "n.", "/aɪl/", "Koridor", "For safety reasons, please keep the center aisle clear of bags and tripods while we're moving.", "Güvenlik nedeniyle hareket halindeyken orta koridoru çanta ve tripodlardan boş tutun."],
+    ["reclining seat & footrest", "n. phr.", "/rɪˈklaɪ.nɪŋ siːt/", "Yatar koltuk", "Before lowering your reclining seat, kindly glance back to make sure nobody is holding hot tea.", "Yatar koltuğunuzu geriye yaslamadan önce arkanızda sıcak çay olmadığından emin olun."],
+    ["fold-down tray table", "n. phr.", "/treɪ ˈteɪ.bəl/", "Katlanır sehpa", "You'll find a fold-down tray table and a USB charging port on the seatback in front of you.", "Önünüzdeki koltuk arkasında katlanır bir sehpa ve USB şarj girişi bulacaksınız."],
+    ["individual air vent / nozzle", "n. phr.", "/ˈnɒz.əl/", "Kişisel klima başlığı", "If you feel chilly, you can twist the individual air vent above your head to reduce airflow.", "Üşürseniz başınızın üzerindeki kişisel klima başlığını çevirerek hava akışını azaltabilirsiniz."],
+    ["emergency exit hammer", "n. phr.", "/ɪˈmɜː.dʒən.si ˈhæm.ər/", "Acil çıkış çekici", "Red emergency exit hammers are mounted along the window pillars next to the safety glass.", "Kırmızı acil çıkış çekiçleri güvenlik camlarının yanındaki pencere direklerine monte edilmiştir."]
+  ]},
+  { cat: "2.3. Itinerary, Timing & Route Briefing", items: [
+    ["itinerary", "n.", "/aɪˈtɪn.ər.ər.i/", "Tur programı", "Tomorrow morning we kick off a packed itinerary, starting with our departure at eight sharp.", "Yarın sabah saat tam sekizdeki hareketimizle dolu dolu bir tur programına başlıyoruz."],
+    ["estimated time of arrival (ETA)", "n. phr.", "/ˌiː.tiːˈeɪ/", "Tahmini varış saati", "Barring heavy coastal traffic, our ETA at the resort in Marmaris is around 4:30 PM.", "Yoğun trafik olmazsa Marmaris'teki otele tahmini varış saatimiz 16.30 civarıdır."],
+    ["comfort stop / rest stop", "n. phr.", "/ˈkʌm.fət stɒp/", "İhtiyaç / dinlenme molası", "Halfway through our two-hour transfer, we'll make a twenty-minute comfort stop.", "İki saatlik transferimizin yarı yolunda yirmi dakikalık bir ihtiyaç molası vereceğiz."],
+    ["seat rotation policy", "n. phr.", "/siːt rəʊˈteɪ.ʃən/", "Koltuk rotasyonu kuralı", "We follow a daily seat rotation policy, moving forward two rows each morning.", "Her sabah iki sıra öne kayarak günlük koltuk rotasyonu kuralı uyguluyoruz."],
+    ["wake-up call & bags-out time", "n. phr.", "/ˈweɪk.ʌp kɔːl/", "Uyandırma & valiz saati", "Tomorrow follows the 6-7-8 rule: 6:00 AM wake-up call, 7:00 AM bags-out, and 8:00 AM departure.", "Yarın 6-7-8 kuralı: 06.00 uyandırma, 07.00 valizler kapı önüne, 08.00 hareket."],
+    ["scenic detour / photo stop", "n. phr.", "/ˈsiː.nɪk ˈdiː.tʊər/", "Fotoğraf molası / tali rota", "Since we made great time at customs, we can afford a brief photo stop at the bay viewpoint.", "Gümrükten hızlı çıktığımız için körfez seyir terasında kısa bir fotoğraf molası verebiliriz."],
+    ["optional excursion", "n. phr.", "/ˈɒp.ʃən.əl ɪkˈskɜː.ʃən/", "Ekstra tur", "On Thursday afternoon you have leisure time, or you may join our optional boat excursion.", "Perşembe öğleden sonra serbest zamanınız var ya da ekstra tekne turuna katılabilirsiniz."]
+  ]},
+  { cat: "2.4. Practical Orientation: Currency, Connectivity & Etiquette", items: [
+    ["exchange rate", "n. phr.", "/ɪksˈtʃeɪndʒ reɪt/", "Döviz kuru", "Downtown exchange offices usually offer a more favorable exchange rate than airport kiosks.", "Şehir merkezindeki döviz büroları genellikle havalimanından daha iyi kur sunar."],
+    ["small denominations", "n. phr.", "/dɪˌnɒm.ɪˈneɪ.ʃənz/", "Küçük kupürlü banknotlar", "Keep Turkish Lira in small denominations handy for public restrooms and small tips.", "Umumi tuvaletler ve küçük bahşişler için küçük kupürlü Türk Lirası bulundurun."],
+    ["potable / tap water", "adj./n.", "/ˈpəʊ.tə.bəl/", "İçilebilir / musluk suyu", "Most visitors prefer sealed bottled water for drinking rather than municipal tap water.", "Çoğu ziyaretçi şebeke musluk suyu yerine kapalı şişe suyu tercih eder."],
+    ["whisper headset / receiver", "n. phr.", "/ˈɔː.di.əʊ rɪˈsiː.vər/", "Rehber kulaklığı", "Tomorrow morning I'll distribute individual whisper headsets for our walking tour.", "Yarın sabah yürüyüş turumuz için kişisel rehber kulaklıkları dağıtacağım."],
+    ["complimentary", "adj.", "/ˌkɒm.plɪˈmen.tər.i/", "Ücretsiz ikram", "The two bottles of water in your hotel room are complimentary.", "Otel odanızdaki iki şişe su ücretsiz ikramdır."],
+    ["gratuity / tipping etiquette", "n.", "/ɡrəˈtjuː.ə.ti/", "Bahşiş adabı", "Sit-down restaurants typically appreciate around ten percent for attentive service.", "Restoranlarda özenli servis karşılığında genellikle yüzde on civarı bahşiş verilir."]
+  ]},
+  { cat: "2.5. High-Utility Operational Verbs & Phrasal Verbs", items: [
+    ["to stow (away)", "v.", "/stəʊ/", "Güvenli yerleştirmek", "Make sure your camera bags are securely stowed under the seat in front of you.", "Kamera çantalarınızın önünüzdeki koltuğun altına güvenli yerleştirildiğinden emin olun."],
+    ["to buckle up", "phr. v.", "/ˈbʌk.əl ʌp/", "Emniyet kemeri bağlamak", "Passengers are expected to buckle up whenever the coach is in motion.", "Otobüs hareket halindeyken yolcuların emniyet kemeri takması beklenir."],
+    ["to pull over / pull away", "phr. v.", "/pʊl ˈəʊ.vər/", "Yanaşmak / ayrılmak", "Please remain seated until our driver comes to a complete halt after pulling over.", "Kaptanımız yanaşıp tamamen durana kadar lütfen koltuklarınızda kalın."],
+    ["to disembark", "v.", "/ˌdɪs.ɪmˈbɑːk/", "Araçtan inmek", "When we disembark at the rest area, note our plate number 48-AB-123.", "Dinlenme tesisinde indiğimizde 48-AB-123 olan plakamızı aklınızda tutun."],
+    ["to freshen up", "phr. v.", "/ˈfreʃ.ən ʌp/", "Dinlenip tazelenmek", "You'll have ninety minutes to freshen up before buffet dinner opens at seven.", "Saat yedideki akşam yemeğinden önce dinlenip tazelenmek için doksan dakikanız var."],
+    ["to synchronize", "v.", "/ˈsɪŋ.krə.naɪz/", "Saatleri eşitlemek", "Let's synchronize our phones to local Turkish time.", "Telefonlarımızı Türkiye yerel saatine göre eşitleyelim."],
+    ["to account for", "phr. v.", "/əˈkaʊnt fɔːr/", "Tam olduğunu teyit etmek", "All twenty-eight guests are accounted for, Captain Mehmet!", "Yirmi sekiz misafirimizin tamamı araçta Mehmet Kaptan!"]
+  ]}
+];
+
+const DISCOURSE = [
+  ["4.1. Sound-Check & Ice-Breaking", "Quick sound check—am I coming through loud and clear at the very back?", "Hızlı bir ses kontrolü—en arkaya sesim net geliyor mu?"],
+  ["4.2. Diplomatic Prohibitions", "Hot beverages with open lids are not permitted aboard for safety reasons.", "Güvenlik nedeniyle otobüste kapağı açık sıcak içeceklere izin verilmemektedir."],
+  ["4.3. Precision Timekeeping", "Wheels roll again at quarter past four—four-fifteen sharp.", "Tekerlekler dördü çeyrek geçe—tam 16.15'te yeniden dönüyor."],
+  ["4.4. Moving-Coach Orientation", "Coming up in ten seconds on your left—at ten o'clock—watch for the hilltop fortress!", "On saniye içinde solunuzda—saat on yönünde—tepedeki kaleye dikkat!"],
+  ["4.5. Hotel Check-in Briefing", "Have your passports ready as we enter the lobby for mandatory registration.", "Zorunlu kayıt için lobiye girerken pasaportlarınızı hazır tutun."],
+  ["4.6. Managing Delays", "Roadworks have slowed traffic by fifteen minutes, giving us time for Turkish coffee culture.", "Yol çalışması trafiği 15 dakika yavaşlattı; Türk kahvesi kültürü için fırsat oldu."]
+];
+
+const WORKBOOK = [
+  ["Drill 1: Odd-One-Out", "1. undercarriage bay / baggage carousel / overhead rack / fold-down tray<br>2. paging board / passenger manifest / reclining seat / headcount", "1. <strong>baggage carousel</strong> (terminal içi) &bull; 2. <strong>reclining seat</strong> (koltuk donanımı)"],
+  ["Drill 2: Collocations", "1. Keep the center (aisle / corridor) clear while (in / on) motion.<br>2. All guests are (accounted for / counted to).", "1. <strong>aisle</strong> / <strong>in</strong> &bull; 2. <strong>accounted for</strong>"],
+  ["Drill 3: Politeness Makeover", "Rewrite: &ldquo;Don't drink open coffee in the bus!&rdquo;", "<em>&ldquo;To prevent spills on winding roads, hot beverages in open cups are not permitted aboard.&rdquo;</em>"],
+  ["Drill 4: Future Forms", "1. Breakfast ________ (open) at 6:30 AM. &bull; 2. At 10:30 AM we ________ (cruise) on the lake.", "1. <strong>opens</strong> &bull; 2. <strong>will be cruising</strong>"],
+  ["Drill 5: Script Gap-Fill", "Everyone on my (1) ______ is aboard; our (2) ______ is 6:15 PM; tap water isn't always (3) ______.", "1. <strong>manifest</strong> &bull; 2. <strong>ETA</strong> &bull; 3. <strong>potable</strong>"],
+  ["Drill 6: Spot & Fix", "Fix: &ldquo;Our chauffeur Ali will put your baggages under the bus.&rdquo;", "<em>&ldquo;Our driver, Captain Ali, will stow your luggage in the undercarriage bay.&rdquo;</em>"],
+  ["Drill 7: Keyword Builder", "Combine: <code>paging board</code> + <code>arrivals hall</code> + <code>designated pickup zone</code>", "<em>&ldquo;Once I gather everyone by my paging board outside the arrivals hall, we'll head to the designated pickup zone.&rdquo;</em>"],
+  ["Drill 8: Field Translation", "Translate: &ldquo;Otobüs hareket halindeyken ayakta durmak yasaktır.&rdquo;", "<em>&ldquo;Standing while our coach is in motion is prohibited under traffic regulations.&rdquo;</em>"]
+];
+
+function speakText(text) {
+  if (!('speechSynthesis' in window)) {
+    document.getElementById('speechStatus').textContent = 'Tarayıcı ses desteği yok';
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-GB';
+  utter.rate = parseFloat(document.getElementById('speechRate')?.value || '0.95');
+  utter.onstart = () => document.getElementById('speechStatus').textContent = 'Okunuyor...';
+  utter.onend = () => document.getElementById('speechStatus').textContent = 'Hazır';
+  window.speechSynthesis.speak(utter);
+}
+
+function renderLexicon(filter = "") {
+  const q = filter.trim().toLowerCase();
+  const container = document.getElementById('lexiconContainer');
+  let html = "";
+  LEXICON.forEach(group => {
+    const rows = group.items.filter(([term, pos, ipa, tr, en, trSent]) =>
+      !q || [term, tr, en, trSent].some(s => s.toLowerCase().includes(q))
+    );
+    if (!rows.length) return;
+    html += `<h3>${group.cat}</h3><div class="table-wrap"><table><thead><tr>
+      <th style="width:22%">Term &amp; Audio</th>
+      <th style="width:8%">PoS</th>
+      <th style="width:15%">Pronunciation</th>
+      <th style="width:15%">Turkish</th>
+      <th style="width:40%">In-the-Field Sentence &amp; Translation</th>
+    </tr></thead><tbody>`;
+    rows.forEach(([term, pos, ipa, tr, en, trSent]) => {
+      const safeTerm = term.replace(/'/g, "\'");
+      const safeEn = en.replace(/'/g, "\'");
+      html += `<tr>
+        <td><strong>${term}</strong><br><button type="button" class="audio-btn" onclick="speakText('${safeTerm}')">🔊 Kelime</button></td>
+        <td><em>${pos}</em></td>
+        <td class="ipa">${ipa}</td>
+        <td>${tr}</td>
+        <td>&ldquo;${en}&rdquo; <button type="button" class="audio-btn" onclick="speakText('${safeEn}')">🔊 Cümle</button>
+          <details><summary>🇹🇷 Çeviriyi Göster</summary><p>${trSent}</p></details>
+        </td>
+      </tr>`;
+    });
+    html += `</tbody></table></div>`;
+  });
+  container.innerHTML = html || "<p>Aramanızla eşleşen terim bulunamadı.</p>";
+}
+
+function filterLexicon() {
+  renderLexicon(document.getElementById('lexSearch').value);
+}
+
+function renderDiscourse() {
+  const el = document.getElementById('discourseContainer');
+  el.innerHTML = DISCOURSE.map(([title, en, tr]) => `
+    <div class="drill">
+      <div class="drill-title">${title}</div>
+      <p>&ldquo;${en}&rdquo; <button type="button" class="audio-btn" onclick="speakText('${en.replace(/'/g, "\'")}')">🔊 Dinle</button></p>
+      <details><summary>🇹🇷 Çeviriyi Göster</summary><p>${tr}</p></details>
+    </div>
+  `).join("");
+}
+
+function renderWorkbook() {
+  const el = document.getElementById('workbookContainer');
+  el.innerHTML = WORKBOOK.map(([title, prompt, ans]) => `
+    <div class="drill">
+      <div class="drill-title">${title}</div>
+      <p>${prompt}</p>
+      <details><summary>✅ Cevap Anahtarını Göster</summary><p>${ans}</p></details>
+    </div>
+  `).join("");
+}
+
+function toggleAllDetails(sectionId, open) {
+  document.querySelectorAll(`#${sectionId} details`).forEach(d => d.open = open);
+}
+
+renderLexicon();
+renderDiscourse();
+renderWorkbook();
+</script>
+</body>
+</html>
